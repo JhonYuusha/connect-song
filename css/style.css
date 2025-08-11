@@ -1,0 +1,478 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body, html {
+  height: 100%;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #4a1fa6;
+}
+
+.container {
+  display: flex;
+  height: 100vh;
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+.background-diagonal {
+  flex: 1;
+  background: url('../img/background-inicial.jpg') no-repeat center center;
+  background-size: cover;
+  clip-path: polygon(0 0, 85% 0, 65% 100%, 0% 100%);
+  z-index: 1;
+}
+
+.violet-stripe {
+  position: absolute;
+  top: 0;
+  left: 35%;
+  width: 2.5%;
+  height: 100%;
+  background-color: #c38cf5;
+  transform: skewX(-10.5deg);
+  z-index: 3;
+}
+
+.content {
+  flex: 1;
+  background-color: #4a1fa6;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  padding: 40px;
+  text-align: center;
+  position: relative;
+}
+
+.logo {
+  width: 125px;
+  height: auto;
+  margin-bottom: 15px;
+}
+
+.content h1 {
+  font-size: 2.5rem;
+  font-weight: bold;
+}
+
+.slogan {
+  font-size: 0.95rem;
+  color: #eee;
+  font-style: italic;
+  margin-bottom: 30px;
+}
+
+.content h2 {
+  font-size: 1.2rem;
+  margin-bottom: 20px;
+}
+
+.buttons {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  background-color: #c38cf5;
+  color: #320e6f;
+  padding: 30px 40px;
+  border-radius: 25px;
+  text-align: center;
+  text-decoration: none;
+  width: 150px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: 0.3s;
+}
+
+.btn i {
+  font-size: 2rem;
+  margin-bottom: 10px;
+}
+
+.btn:hover {
+  background-color: #af6dea;
+  transform: translateY(-3px);
+}
+
+.input {
+  width: 100%;
+  max-width: 350px;
+  padding: 12px 20px;
+  border-radius: 30px;
+  border: none;
+  margin: 10px 0;
+  font-size: 1rem;
+  outline: none;
+}
+
+.password-field {
+  position: relative;
+  width: 100%;
+  max-width: 350px;
+}
+
+.password-field input {
+  width: 100%;
+  padding-right: 45px;
+}
+
+.toggle-password {
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+  color: #4a1fa6;
+  font-size: 1.1rem;
+}
+
+.forgot-password {
+  font-size: 0.9rem;
+  color: white;
+  text-decoration: none;
+  margin: 10px 0 25px;
+  display: block;
+}
+
+.btn-primary {
+  background-color: #c38cf5;
+  color: #320e6f;
+  padding: 10px 40px;
+  border-radius: 25px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  border: none;
+  margin-bottom: 15px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.btn-primary:hover {
+  background-color: #af6dea;
+}
+
+.btn-secondary {
+  background-color: #b18bf5;
+  color: white;
+  padding: 10px 30px;
+  border-radius: 25px;
+  font-size: 1rem;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.btn-secondary:hover {
+  background-color: #a47ce4;
+}
+
+.top-bar {
+  position: absolute;
+  top: 20px;
+  right: 40px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.top-bar .app-name {
+  color: white;
+  font-weight: bold;
+  font-size: 1.1rem;
+}
+
+.small-logo {
+  width: 45px;
+  height: auto;
+  border-radius: 6px;
+}
+.checkbox-label, .switch-label {
+  color: white;
+  font-size: 0.95rem;
+  margin: 10px 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 45px;
+  height: 24px;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #999;
+  transition: .4s;
+  border-radius: 24px;
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 18px;
+  width: 18px;
+  left: 3px;
+  bottom: 3px;
+  background-color: white;
+  transition: .4s;
+  border-radius: 50%;
+}
+
+input:checked + .slider {
+  background-color: #c38cf5;
+}
+
+input:checked + .slider:before {
+  transform: translateX(21px);
+}
+
+.chat-area {
+  width: 100%;
+  max-width: 600px;
+  margin: 20px auto 0;
+  background-color: #fff;
+  border-radius: 20px;
+  padding: 20px;
+  color: #320e6f;
+  height: 400px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.message {
+  max-width: 70%;
+  padding: 10px 15px;
+  border-radius: 20px;
+  font-size: 0.95rem;
+}
+
+.from-them {
+  background-color: #f0f0f0;
+  align-self: flex-start;
+  color: #333;
+}
+
+.from-you {
+  background-color: #c38cf5;
+  align-self: flex-end;
+  color: #320e6f;
+}
+
+.input-area {
+  display: flex;
+  margin-top: 15px;
+  gap: 10px;
+}
+
+.input-area input {
+  flex: 1;
+  border-radius: 20px;
+  padding: 10px 15px;
+  border: none;
+  outline: none;
+  font-size: 1rem;
+}
+
+.input-area button {
+  background-color: #c38cf5;
+  border: none;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  color: #320e6f;
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
+.tutorial-overlay {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0,0,0,0.85);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+  padding: 20px;
+}
+
+.tutorial-slide {
+  background-color: #4a1fa6;
+  color: white;
+  padding: 30px;
+  border-radius: 15px;
+  text-align: center;
+  width: 100%;
+  max-width: 500px;
+  position: relative;
+}
+
+.tutorial-slide img {
+  width: 100%;
+  max-height: 300px;
+  object-fit: contain;
+  border-radius: 12px;
+  margin: 20px 0;
+}
+
+.tutorial-slide h2 {
+  font-size: 1.3rem;
+  margin-bottom: 15px;
+}
+
+.tutorial-slide p {
+  font-size: 1rem;
+  margin-bottom: 10px;
+}
+
+.tutorial-list {
+  list-style: none;
+  padding-left: 0;
+  text-align: left;
+  margin-top: 15px;
+}
+
+.tutorial-list li {
+  background-color: #c38cf5;
+  color: #320e6f;
+  padding: 10px 15px;
+  border-radius: 20px;
+  margin-bottom: 10px;
+  font-size: 0.95rem;
+}
+
+.next-btn {
+  background-color: #c38cf5;
+  color: #320e6f;
+  border: none;
+  padding: 12px 25px;
+  font-weight: bold;
+  border-radius: 25px;
+  cursor: pointer;
+  margin-top: 20px;
+  transition: background-color 0.3s;
+}
+
+.next-btn:hover {
+  background-color: #af6dea;
+}
+
+.close-btn {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  font-size: 1.2rem;
+  color: white;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.hidden {
+  display: none;
+}
+
+/* Ajustes gerais para telas menores */
+@media (max-width: 768px) {
+  .background-diagonal {
+    display: none; /* Remove a imagem lateral em telas pequenas */
+  }
+
+  .app-name {
+    display: none;
+  }
+
+  .violet-stripe {
+    display: none;
+  }
+
+  .content {
+    flex: 1;
+    padding: 20px;
+    justify-content: flex-start;
+  }
+
+  .content h1 {
+    font-size: 2rem;
+  }
+
+  .content h2 {
+    font-size: 1.1rem;
+  }
+
+  .input {
+    max-width: 100%;
+    font-size: 0.95rem;
+  }
+
+  .buttons {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .btn {
+    width: 100%;
+    padding: 20px;
+  }
+
+  .top-bar {
+    top: 10px;
+    right: 15px;
+    font-size: 0.9rem;
+    gap: 10px;
+  }
+
+  .small-logo {
+    width: 35px;
+  }
+}
+
+/* Ajustes para telas muito pequenas (celulares) */
+@media (max-width: 480px) {
+  body, html {
+    font-size: 14px;
+  }
+
+  .content h1 {
+    font-size: 1.6rem;
+  }
+
+  .btn-primary,
+  .btn-secondary {
+    padding: 8px 20px;
+    font-size: 1rem;
+  }
+
+  .chat-area {
+    height: 300px;
+  }
+};

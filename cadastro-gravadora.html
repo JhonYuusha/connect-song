@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cadastro Gravadora</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="container">
+    <div class="background-diagonal"></div>
+    <div class="violet-stripe"></div>
+    <div class="content">
+  <div class="top-bar">
+  <span class="app-name">CONNECT–SONG</span>
+  <img src="img/logo-connect.jpg" class="small-logo" />
+</div>
+     <h2>CADASTRO DE GRAVADORA</h2>
+
+<div style="display: flex; gap: 20px;">
+  <input type="text" id="nomeGravadora" class="input" placeholder="Nome gravadora" />
+  <input type="password" id="senha" class="input" placeholder="Senha" />
+</div>
+<input type="password" id="confirmarSenha" class="input" placeholder="Confirmar senha" />
+<input type="text" id="nomeRegistrado" class="input" placeholder="Nome registrado da gravadora" />
+<input type="email" id="email" class="input" placeholder="E-mail" />
+
+<label class="checkbox-label">
+  <input type="checkbox" id="aceitoTermos" />
+  Aceito todos os termos de serviço
+</label>
+<button class="btn-primary" onclick="finalizarCadastroGravadora()">FINALIZAR CADASTRO</button>
+
+<script>
+function finalizarCadastroGravadora() {
+  const nome = document.getElementById('nomeGravadora').value.trim();
+  const senha = document.getElementById('senha').value.trim();
+  const confirmarSenha = document.getElementById('confirmarSenha').value.trim();
+
+  if (!nome || !senha) {
+    alert('Preencha todos os campos!');
+    return;
+  }
+  if (senha !== confirmarSenha) {
+    alert('As senhas não coincidem!');
+    return;
+  }
+
+  let gravadoras = JSON.parse(localStorage.getItem('gravadoras')) || [];
+  gravadoras.push({ nome, senha });
+  localStorage.setItem('gravadoras', JSON.stringify(gravadoras));
+
+  alert('Cadastro de gravadora realizado com sucesso!');
+  window.location.href = 'login.html';
+}
+</script>
+    </div>
+  </div>
+</body>
+</html>

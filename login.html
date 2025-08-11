@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login - Connect-Art</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+</head>
+<body>
+  <div class="container">
+    <div class="background-diagonal"></div>
+    <div class="violet-stripe"></div>
+
+    <div class="content">
+      <img src="img/logo-connect.jpg" alt="Logo" class="logo" />
+      <h1>CONNECT-SONG</h1>
+      <p class="slogan">“LUGAR DE SE EXPRESSAR É AQUI”</p>
+
+      <h2>LOGIN</h2>
+      <input type="text" id="usuario" placeholder="Usuário" class="input" />
+
+      <div class="password-field">
+        <input type="password" id="senha" placeholder="Senha" class="input" />
+        <i class="fa-solid fa-eye toggle-password" id="toggleSenha" onclick="togglePassword()"></i>
+      </div>
+
+      <a href="#" class="forgot-password">ESQUECEU SUA SENHA?</a>
+
+      <button class="btn-primary" onclick="login()">ENTRAR</button>
+      <button class="btn-secondary" onclick="redirectCadastro()">PRECISA SE CADASTRAR?</button>
+    </div>
+  </div>
+
+  <script>
+    function togglePassword() {
+      const input = document.getElementById('senha');
+      const icon = document.getElementById('toggleSenha');
+      if (input.type === 'password') {
+        input.type = 'text';
+        icon.classList.remove('fa-eye');
+        icon.classList.add('fa-eye-slash');
+      } else {
+        input.type = 'password';
+        icon.classList.remove('fa-eye-slash');
+        icon.classList.add('fa-eye');
+      }
+    }
+
+    function login() {
+  const usuario = document.getElementById('usuario').value.trim();
+  const senha = document.getElementById('senha').value.trim();
+
+  let artistas = JSON.parse(localStorage.getItem('artistas')) || [];
+  let gravadoras = JSON.parse(localStorage.getItem('gravadoras')) || [];
+
+  // Procura nos artistas
+  let usuarioEncontrado = artistas.find(u => u.usuario === usuario && u.senha === senha);
+
+  // Se não achou nos artistas, procura nas gravadoras
+  if (!usuarioEncontrado) {
+    usuarioEncontrado = gravadoras.find(g => g.nome === usuario && g.senha === senha);
+  }
+
+  if (usuarioEncontrado) {
+    alert('Login realizado com sucesso!');
+    // Redirecionar para página principal
+    window.location.href = "chat.html";
+  } else {
+    alert('Usuário ou senha incorretos.');
+  }
+}
+
+    function redirectCadastro() {
+      const tipo = new URLSearchParams(window.location.search).get('tipo');
+      if (tipo === 'gravadora') {
+        window.location.href = 'cadastro-gravadora.html';
+      } else {
+        window.location.href = 'cadastro-artista.html';
+      }
+    }
+  </script>
+</body>
+</html>

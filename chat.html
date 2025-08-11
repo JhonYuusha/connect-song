@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Connect-Art - Chat</title>
+  <link rel="stylesheet" href="css/chat.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+</head>
+<body>
+
+  <div id="introSlides" class="slides-container">
+  <div class="slide active"><img src="img/slide1.png" alt="Slide 1"></div>
+  <div class="slide"><img src="img/slide2.png" alt="Slide 2"></div>
+  <div class="slide"><img src="img/slide3.png" alt="Slide 3"></div>
+  <div class="slide"><img src="img/slide4.png" alt="Slide 4"></div>
+</div>
+
+  <header class="top-bar">
+    <input type="text" class="search-bar" placeholder="🎤 gêneros/artistas/gravadoras" />
+    <div class="top-icons">
+      <i class="fas fa-comment-dots"></i>
+      <i class="fas fa-bell"></i>
+      <button class="premium-btn">PREMIUM <i class="fas fa-crown"></i></button>
+    </div>
+  </header>
+
+  <div class="main-container">
+    <!-- Sidebar esquerda -->
+    <aside class="left-sidebar">
+      <div class="sidebar-icon">
+        <i class="fas fa-cog menu-icon"></i>
+      </div>
+
+      <div class="menu-icon-wrapper" id="newPostBtn">
+        <i class="fas fa-plus menu-icon"></i>
+        <span class="tooltip">Post</span>
+      </div>
+
+      <button class="tip-button">
+        <i class="fas fa-play"></i> DICAS PARA ARTISTAS INICIANTES
+      </button>
+    </aside>
+
+    <!-- Feed -->
+    <main class="feed">
+      <div class="post">
+        <div class="post-header">
+          <i class="fas fa-user-circle profile-icon"></i>
+          <span class="username" id="postUsername">Usuário#123</span>
+        </div>
+        <div class="post-image">
+          <img src="img/post-exemplo.jpg" alt="Postagem do usuário" />
+        </div>
+        <div class="post-description">
+          <p>MUSICA NOVA EM PRODUÇÃO</p>
+          <span class="hashtags">#musicanova #MPB</span>
+        </div>
+        <div class="post-actions">
+          <i class="fa-regular fa-comment"></i>
+          <i class="fa-solid fa-heart liked"></i>
+          <i class="fa-regular fa-paper-plane"></i>
+        </div>
+      </div>
+    </main>
+
+    <!-- Sidebar direita -->
+    <aside class="right-sidebar">
+      <div class="user-profile">
+        <i class="fas fa-user-circle big-icon"></i>
+        <button class="profile-btn" id="profileBtn">PERFIL</button>
+      </div>
+
+      <div class="genres-box">
+        <button class="genre-title">GÊNEROS MUSICAIS</button>
+        <button class="genre-btn">SERTANEJO</button>
+        <button class="genre-btn">MPB</button>
+        <button class="genre-btn">FUNK</button>
+        <button class="genre-btn">PAGODE</button>
+        <button class="genre-btn">ROCK</button>
+        <button class="view-more-btn">VER +</button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Modal de postagem -->
+  <div class="post-modal hidden" id="postModal">
+    <div class="post-modal-content">
+      <button class="close-post-modal" onclick="closePostModal()">✕</button>
+      <h2>Nova Postagem</h2>
+      <textarea id="postText" placeholder="Escreva sua mensagem..."></textarea>
+      <input type="file" id="postImage" accept="image/*" />
+      <button class="submit-post-btn" onclick="submitPost()">Publicar</button>
+    </div>
+  </div>
+
+  <script src="js/chat.js"></script>
+</body>
+</html>
